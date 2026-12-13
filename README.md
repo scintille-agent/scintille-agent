@@ -5,18 +5,17 @@
 > **100 % on-premise, compatible RGPD, connecté directement au provider IA de votre entreprise.**
 
 [![Licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue.svg)](./LICENSE)
-[![RGPD](https://img.shields.io/badge/RGPD-compatible-green.svg)](./security.md)
-[![Local-first](https://img.shields.io/badge/agent-100%25_local-purple.svg)](./execution-locale.md)
+[![RGPD](https://img.shields.io/badge/RGPD-compatible-green.svg)](./docs/security.md)
+[![Local-first](https://img.shields.io/badge/agent-100%25_local-purple.svg)](./docs/execution-locale.md)
 
-Scintille Agent est une **usine logicielle** : un agent autonome qui développe, modifie,
-migre et documente des applications, avec un support quotidien par chat
+Scintille Agent est une **usine logicielle** : un agent autonome qui développe,
+modifie, migre et documente des applications, avec un support quotidien par chat
 (sessions agentiques, outils, mémoire, revue de code).
 
 Cette documentation décrit le **runtime de l'agent** tel qu'il est implémenté
 dans ce dépôt (`scintille/`), et non les interfaces graphiques (`scintille-ui/`).
 
-> 🇬🇧 English version: every document exists as `*.en.md` — start with
-> [README.en.md](./README.en.md).
+> 🇬🇧 English version: [README.en.md](./README.en.md).
 
 ---
 
@@ -36,28 +35,19 @@ Scintille Agent résout le modèle **par tour** et supporte nativement :
 
 - **API compatible OpenAI** (`/v1/chat/completions`) — vLLM, LiteLLM, Azure OpenAI, Mistral, etc. ;
 - **Ollama** (local ou serveur dédié) ;
-- **API custom** via le catalogue de providers ([models-and-providers.md](./models-and-providers.md)).
+- **API custom** via le catalogue de providers ([models-and-providers.md](./docs/models-and-providers.md)).
 
-> Le choix du modèle se fait dans `.scintille/` — voir [configuration.md](./configuration.md)
-> et [models-and-providers.md](./models-and-providers.md).
+> Le choix du modèle se fait dans `.scintille/` — voir [configuration.md](./docs/configuration.md)
+> et [models-and-providers.md](./docs/models-and-providers.md).
 
 ---
 
 ## Démarrage rapide
 
 ```bash
-# 1. Cloner le dépôt
 git clone https://github.com/scintille-agent/scintille-agent.git
 cd scintille-agent
-
-# 2. Configurer le provider IA (.env)
-cp .env.example .env
-# → renseigner PROVIDER_URL, MODEL, API_KEY (optionnel si provider local)
-
-# 3. Lancer l'agent (image Docker fournie)
-docker compose up -d
-
-# 4. Appeler l'API
-curl -X POST http://localhost:8000/api/chat/agent/start \
-  -H 'Content-Type: application/json' \
-  -d '{"message": "Analyse ce projet et propose un plan de migration"}'
+cp .env.example .env      # renseigner SECRET_KEY, LLM_PROVIDER, clés API
+docker compose up -d --build
+docker compose run --rm migrate
+curl http://localhost:8000/health
